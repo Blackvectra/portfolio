@@ -144,11 +144,11 @@ export const projects: Project[] = [
       'An assessment is only useful if its findings are accurate. The tool has to tell a confirmed gap apart from a collection error or a control nobody assessed, and a missing license should not be reported as a failing control.',
     role: "Published as TenantPosture; it is the assessment tool I develop and maintain at work, under a new name. I design, write, and test it, and I'm working through its false findings myself.",
     deliverable:
-      'A read-scope assessment run over 253 controls, each with framework references, reported with distinct result states and gated by a Pester test suite.',
+      'A read-scope assessment run over 263 controls, each with framework references, reported with distinct result states and gated by a Pester test suite.',
     built: [
       'Collectors for Microsoft Graph, Exchange Online, Purview, Teams, SharePoint, Intune device compliance, and DNS, using read scopes for assessment runs',
       'Distinct result states, including not assessed and error, so a failed collection is never reported as a pass',
-      "Framework references on each of 253 controls, as mapping context rather than a compliance verdict: NIST SP 800-53 Rev 5 and CMMC 2.0 Level 2 on every control, the HIPAA Security Rule on 242, CIS Controls v8.1 on 229, CIS Microsoft 365 Foundations v7.0.0 on 119 where the check matches the benchmark's audit, and CISA SCuBA on 90",
+      "Framework references on each of 263 controls, as mapping context rather than a compliance verdict: NIST SP 800-53 Rev 5 and CMMC 2.0 Level 2 on every control, the HIPAA Security Rule on 252, CIS Controls v8.1 on 239, CIS Microsoft 365 Foundations v7.0.0 on 121 where the check matches the benchmark's audit, and CISA SCuBA on 91",
       'Framework reports from the same run: a HIPAA Security Rule readiness report covering its 63 standards and implementation specifications, a system security plan against all 110 NIST SP 800-171 Rev 2 requirements for CMMC Level 2, and NIST SP 800-53 results by control family',
       "License-aware scoring, so controls the tenant isn't licensed for are separated from the score instead of counted as gaps",
       "Manual-review entries for controls that can't be checked automatically, with statuses such as not implemented, compensating control, and risk accepted",

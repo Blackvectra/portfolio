@@ -14,7 +14,7 @@ Every item below is **Completed** unless it is marked **Proposed**.
 
 Find every way a run could report a result the collected data did not support, and either fix it or make the tool say it could not tell.
 
-- **In scope:** the tool itself, across four layers: collection, evaluation, framework mapping, and scoring. The tool had 195 controls at the time; it has 253 now.
+- **In scope:** the tool itself, across four layers: collection, evaluation, framework mapping, and scoring. The tool had 195 controls at the time; it has 263 as of December 2026.
 - **Out of scope:** any client's security posture. No client data appears here.
 
 ## The finding that started it
