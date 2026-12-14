@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # Weekly: a linked repository can go private or disappear with no commit here.
+    - cron: '23 7 * * 1'
 
 permissions:
   contents: read
@@ -46,3 +49,69 @@ jobs:
 
       - name: Fail on inline scripts or styles in dist
         run: npm run check:inline
+
+  project-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Every project card link answers 200
+        run: node scripts/check-project-links.mjs
+
+  redaction:
+    # Employer and client names must not reach this public repository except
+    # where the work history names the employer on purpose. The names live in
+    # the REDACTION_DENYLIST secret (one literal string per line) so the list
+    # is not itself published. Dependabot runs get no Actions secrets and only
+    # touch dependency files, so they are skipped rather than failed.
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Denylisted identifiers
+        env:
+          DENYLIST: ${{ secrets.REDACTION_DENYLIST }}
+        run: |
+          deny="$RUNNER_TEMP/deny.txt"
+          # Normalise the secret before using it as fixed-string patterns: a
+          # stray \r (CRLF line endings) or trailing space would make a pattern
+          # unmatchable, and the job would pass without checking that name.
+          printf '%s\n' "${DENYLIST:-}" | tr -d '\r' \
+            | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e '/^$/d' > "$deny"
+          if [ ! -s "$deny" ]; then
+            echo "::error::REDACTION_DENYLIST secret is not set or has no entries, so employer and client names are unchecked. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          # experience.ts names the employer on purpose; the lockfile is hashes.
+          # Decide on git grep's output and exit status separately: 1 means no
+          # match, anything above 1 means the scan did not complete. Binary
+          # files are searched too, so image or PDF metadata is covered.
+          # -l lists matching files only, so secret values never reach the log.
+          set +e
+          matches=$(git grep -i -l -F -f "$deny" -- . ':!src/data/experience.ts' ':!package-lock.json')
+          status=$?
+          set -e
+          if [ "$status" -gt 1 ]; then
+            echo "::error::git grep exited $status, so the scan did not complete."
+            exit 1
+          fi
+          if [ -n "$matches" ]; then
+            printf '%s\n' "$matches"
+            echo "::error::Files above contain a denylisted identifier. Replace it or move it out of the public repository."
+            exit 1
+          fi
+          echo "redaction: $(wc -l < "$deny") denylisted identifier(s), none found outside the excluded files."
