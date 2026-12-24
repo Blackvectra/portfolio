@@ -37,6 +37,11 @@ npm run preview   # serves dist/ locally
 | `npm audit --audit-level=high` | Fails on high or critical advisories | Yes |
 | `npm run check:placeholders` | Pre-launch gate. Fails if any `PLACEHOLDER` text remains in `src/` or `public/`. Draft writing entries are skipped and listed. | No |
 
+CI also runs every Monday. Two monitoring tools run on GitHub Actions:
+
+- **OpenSSF Scorecard** (`.github/workflows/scorecard.yml`): scores the repo's security practices on each push to `main` and weekly. Findings go to the Security tab, and the score is public at `https://scorecard.dev/viewer/?uri=github.com/Blackvectra/portfolio`.
+- **StepSecurity Harden-Runner** (first step of each job): records the runner's outbound connections, processes and file writes, and sends them to StepSecurity. It is in audit mode, so it blocks nothing.
+
 ## Content
 
 - **Projects**: `src/data/projects.ts`. Each entry has a category, summary, problem, role, one-line deliverable, what was built, validation performed, limitations, a status (`planned`, `in-progress`, `published`), a link, and optional extra links. Home shows a scannable card per project; `/projects/` shows the full entry. A link that is not a URL or internal path renders as visible placeholder text.
