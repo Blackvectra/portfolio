@@ -35,7 +35,14 @@ npm run preview   # serves dist/ locally
 | `npm run check` | `astro sync`, then `tsc --noEmit --runExternalCode`: TypeScript 7.1 type-checks `.ts` and `.astro` files through `@astrojs/ts-content-mapper` (registered in `tsconfig.json`). Both are pre-release (TypeScript beta, mapper 0.x); `astro check` does not support TypeScript 7. `--runExternalCode` lets the mapper run during compilation. | Yes |
 | `npm run check:inline` | Fails if `dist/` HTML has inline scripts, `<style>` blocks, `style` attributes, or event-handler attributes. JSON-LD data blocks are allowed and must be valid JSON. Run after `npm run build`. | Yes |
 | `npm audit --audit-level=high` | Fails on high or critical advisories | Yes |
+| `node scripts/check-project-links.mjs` | Fails if a link on a visible project card does not answer 200 | Yes |
+| `redaction` job in `ci.yml` | Fails if a tracked file contains a string from the `REDACTION_DENYLIST` Actions secret. Skips `src/data/experience.ts`, the lockfile and Dependabot runs. | Yes |
 | `npm run check:placeholders` | Pre-launch gate. Fails if any `PLACEHOLDER` text remains in `src/` or `public/`. Draft writing entries are skipped and listed. | No |
+
+CI also runs every Monday. Two monitoring tools run on GitHub Actions:
+
+- **OpenSSF Scorecard** (`.github/workflows/scorecard.yml`): scores the repo's security practices on each push to `main` and weekly. Findings go to the Security tab, and the score is public at `https://scorecard.dev/viewer/?uri=github.com/Blackvectra/portfolio`.
+- **StepSecurity Harden-Runner** (first step of each job): records the runner's outbound connections, processes and file writes, and sends them to StepSecurity. It is in audit mode, so it blocks nothing.
 
 ## Content
 
