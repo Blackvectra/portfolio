@@ -16,6 +16,11 @@ export interface Certification {
 
 export const certifications = [
   {
+    name: 'Microsoft Certified: Identity and Access Administrator Associate (SC-300)',
+    issuer: 'Microsoft',
+    href: 'https://learn.microsoft.com/api/credentials/share/en-us/LevorsonMatthew-4235/E864BF4E2F578150?sharingId=F7EE74BFABDEEC7B',
+  },
+  {
     name: 'Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)',
     issuer: 'Microsoft',
     href: 'https://learn.microsoft.com/api/credentials/share/en-us/LevorsonMatthew-4235/8B1E20D7F90F7D4A?sharingId=F7EE74BFABDEEC7B',
