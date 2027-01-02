@@ -16,6 +16,11 @@ export interface Certification {
 
 export const certifications = [
   {
+    name: 'CompTIA SecAI+',
+    issuer: 'CompTIA',
+    href: 'https://www.credly.com/badges/d36f4967-36e9-438e-845b-b197eddae67c',
+  },
+  {
     name: 'Microsoft Certified: Identity and Access Administrator Associate (SC-300)',
     issuer: 'Microsoft',
     href: 'https://learn.microsoft.com/api/credentials/share/en-us/LevorsonMatthew-4235/E864BF4E2F578150?sharingId=F7EE74BFABDEEC7B',
